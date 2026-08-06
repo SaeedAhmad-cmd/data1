@@ -1,0 +1,269 @@
+import React, { useState } from 'react';
+import { 
+  Database, 
+  FileText, 
+  Plus, 
+  Search, 
+  Filter, 
+  MoreVertical, 
+  Eye, 
+  Trash2, 
+  Edit3, 
+  ArrowUpDown,
+  ExternalLink,
+  ChevronLeft,
+  ChevronRight
+} from 'lucide-react';
+
+export default function Dashboard() {
+  const [activeTab, setActiveTab] = useState('data');
+  const [searchQuery, setSearchQuery] = useState('');
+
+  // Sample data for the Data Tab
+  const [dataRecords] = useState([
+    { id: 'REC-001', name: 'User Authentication Logs', category: 'Security', records: '142,500', size: '12.4 MB', updated: '2 mins ago', status: 'Active' },
+    { id: 'REC-002', name: 'Monthly Financial Transactions', category: 'Finance', records: '89,210', size: '45.1 MB', updated: '1 hour ago', status: 'Active' },
+    { id: 'REC-003', name: 'Customer Engagement Metric', category: 'Analytics', records: '1,200,450', size: '210.8 MB', updated: '3 hours ago', status: 'Active' },
+    { id: 'REC-004', name: 'Inventory Sync Data', category: 'Operations', records: '12,300', size: '4.2 MB', updated: 'Yesterday', status: 'Archived' },
+    { id: 'REC-005', name: 'Email Campaign Results', category: 'Marketing', records: '45,800', size: '8.7 MB', updated: '2 days ago', status: 'Active' },
+  ]);
+
+  // Sample pages for the Pages Tab
+  const [pages] = useState([
+    { id: 1, title: 'Home Overview', path: '/', views: '45,210', status: 'Published', author: 'Alex Reed', updated: 'May 12, 2026' },
+    { id: 2, title: 'Product Pricing & Plans', path: '/pricing', views: '18,450', status: 'Published', author: 'Sarah Chen', updated: 'May 10, 2026' },
+    { id: 3, title: 'API Documentation', path: '/docs/api', views: '29,800', status: 'Published', author: 'Alex Reed', updated: 'May 08, 2026' },
+    { id: 4, title: 'Summer Campaign Landing Page', path: '/promo/summer', views: '0', status: 'Draft', author: 'Elena Rostova', updated: 'May 01, 2026' },
+    { id: 5, title: 'Privacy Policy', path: '/legal/privacy', views: '3,120', status: 'Published', author: 'Jordan Lee', updated: 'Jan 15, 2026' },
+  ]);
+
+  return (
+    <div className="min-h-screen bg-slate-50 text-slate-800 font-sans">
+      {/* Top Header */}
+      <header className="bg-white border-b border-slate-200 sticky top-0 z-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center h-16">
+            <div className="flex items-center space-x-3">
+              <div className="p-2 bg-indigo-600 rounded-lg text-white">
+                <Database className="w-5 h-5" />
+              </div>
+              <div>
+                <h1 className="text-xl font-bold text-slate-900 leading-none">Data</h1>
+                <p className="text-xs text-slate-500 mt-1">Workspace & Resource Management</p>
+              </div>
+            </div>
+
+            <div className="flex items-center space-x-3">
+              <button className="flex items-center space-x-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium px-4 py-2 rounded-lg transition-colors shadow-sm">
+                <Plus className="w-4 h-4" />
+                <span>New Record</span>
+              </button>
+            </div>
+          </div>
+
+          {/* Navigation Tabs */}
+          <div className="flex space-x-8 mt-2 border-t border-slate-100">
+            <button
+              onClick={() => setActiveTab('data')}
+              className={`flex items-center space-x-2 py-3 border-b-2 text-sm font-medium transition-colors ${
+                activeTab === 'data'
+                  ? 'border-indigo-600 text-indigo-600'
+                  : 'border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300'
+              }`}
+            >
+              <Database className="w-4 h-4" />
+              <span>Data Sets</span>
+              <span className="ml-1.5 bg-slate-100 text-slate-600 text-xs px-2 py-0.5 rounded-full">
+                {dataRecords.length}
+              </span>
+            </button>
+
+            <button
+              onClick={() => setActiveTab('pages')}
+              className={`flex items-center space-x-2 py-3 border-b-2 text-sm font-medium transition-colors ${
+                activeTab === 'pages'
+                  ? 'border-indigo-600 text-indigo-600'
+                  : 'border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300'
+              }`}
+            >
+              <FileText className="w-4 h-4" />
+              <span>Pages</span>
+              <span className="ml-1.5 bg-slate-100 text-slate-600 text-xs px-2 py-0.5 rounded-full">
+                {pages.length}
+              </span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* Main Content Area */}
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        {/* Controls Bar */}
+        <div className="flex flex-col sm:flex-row justify-between items-center gap-4 mb-6">
+          <div className="relative w-full sm:w-80">
+            <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+            <input
+              type="text"
+              placeholder={`Search ${activeTab}...`}
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="w-full pl-9 pr-4 py-2 bg-white border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all shadow-sm"
+            />
+          </div>
+
+          <div className="flex items-center space-x-3 w-full sm:w-auto justify-end">
+            <button className="flex items-center space-x-2 bg-white border border-slate-200 px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50 transition-colors shadow-sm">
+              <Filter className="w-4 h-4 text-slate-400" />
+              <span>Filter</span>
+            </button>
+            <button className="flex items-center space-x-2 bg-white border border-slate-200 px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50 transition-colors shadow-sm">
+              <ArrowUpDown className="w-4 h-4 text-slate-400" />
+              <span>Sort</span>
+            </button>
+          </div>
+        </div>
+
+        {/* TAB 1: DATA CONTENT */}
+        {activeTab === 'data' && (
+          <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+            <div className="overflow-x-auto">
+              <table className="w-full text-left border-collapse text-sm">
+                <thead>
+                  <tr className="bg-slate-50/80 border-b border-slate-200 text-slate-500 font-medium">
+                    <th className="py-3 px-4">Dataset ID</th>
+                    <th className="py-3 px-4">Name</th>
+                    <th className="py-3 px-4">Category</th>
+                    <th className="py-3 px-4">Records Count</th>
+                    <th className="py-3 px-4">File Size</th>
+                    <th className="py-3 px-4">Last Updated</th>
+                    <th className="py-3 px-4">Status</th>
+                    <th className="py-3 px-4 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  {dataRecords
+                    .filter(item => item.name.toLowerCase().includes(searchQuery.toLowerCase()))
+                    .map((item) => (
+                      <tr key={item.id} className="hover:bg-slate-50/50 transition-colors">
+                        <td className="py-3.5 px-4 font-mono text-xs text-slate-500">{item.id}</td>
+                        <td className="py-3.5 px-4 font-medium text-slate-900">{item.name}</td>
+                        <td className="py-3.5 px-4">
+                          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700">
+                            {item.category}
+                          </span>
+                        </td>
+                        <td className="py-3.5 px-4 text-slate-600">{item.records}</td>
+                        <td className="py-3.5 px-4 text-slate-600">{item.size}</td>
+                        <td className="py-3.5 px-4 text-slate-500 text-xs">{item.updated}</td>
+                        <td className="py-3.5 px-4">
+                          <span className={`inline-flex items-center px-2 py-0.5 rounded text-xs font-medium ${
+                            item.status === 'Active' 
+                              ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' 
+                              : 'bg-amber-50 text-amber-700 border border-amber-200'
+                          }`}>
+                            {item.status}
+                          </span>
+                        </td>
+                        <td className="py-3.5 px-4 text-right">
+                          <div className="flex items-center justify-end space-x-2">
+                            <button className="p-1 hover:bg-slate-100 rounded text-slate-400 hover:text-slate-600">
+                              <Edit3 className="w-4 h-4" />
+                            </button>
+                            <button className="p-1 hover:bg-slate-100 rounded text-slate-400 hover:text-rose-600">
+                              <Trash2 className="w-4 h-4" />
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    ))}
+                </tbody>
+              </table>
+            </div>
+
+            {/* Pagination */}
+            <div className="px-4 py-3 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500 bg-slate-50/50">
+              <span>Showing 1 to 5 of 5 entries</span>
+              <div className="flex items-center space-x-2">
+                <button className="p-1 border border-slate-200 rounded hover:bg-white disabled:opacity-50" disabled>
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
+                <button className="p-1 border border-slate-200 rounded hover:bg-white disabled:opacity-50" disabled>
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* TAB 2: PAGES CONTENT */}
+        {activeTab === 'pages' && (
+          <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+            <div className="overflow-x-auto">
+              <table className="w-full text-left border-collapse text-sm">
+                <thead>
+                  <tr className="bg-slate-50/80 border-b border-slate-200 text-slate-500 font-medium">
+                    <th className="py-3 px-4">Page Title</th>
+                    <th className="py-3 px-4">URL Path</th>
+                    <th className="py-3 px-4">Total Views</th>
+                    <th className="py-3 px-4">Author</th>
+                    <th className="py-3 px-4">Last Modified</th>
+                    <th className="py-3 px-4">Status</th>
+                    <th className="py-3 px-4 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  {pages
+                    .filter(page => page.title.toLowerCase().includes(searchQuery.toLowerCase()))
+                    .map((page) => (
+                      <tr key={page.id} className="hover:bg-slate-50/50 transition-colors">
+                        <td className="py-3.5 px-4 font-medium text-slate-900">{page.title}</td>
+                        <td className="py-3.5 px-4 text-indigo-600 font-mono text-xs flex items-center space-x-1">
+                          <span>{page.path}</span>
+                          <ExternalLink className="w-3 h-3 opacity-50" />
+                        </td>
+                        <td className="py-3.5 px-4 text-slate-600">{page.views}</td>
+                        <td className="py-3.5 px-4 text-slate-600">{page.author}</td>
+                        <td className="py-3.5 px-4 text-slate-500 text-xs">{page.updated}</td>
+                        <td className="py-3.5 px-4">
+                          <span className={`inline-flex items-center px-2 py-0.5 rounded text-xs font-medium ${
+                            page.status === 'Published' 
+                              ? 'bg-blue-50 text-blue-700 border border-blue-200' 
+                              : 'bg-slate-100 text-slate-600 border border-slate-200'
+                          }`}>
+                            {page.status}
+                          </span>
+                        </td>
+                        <td className="py-3.5 px-4 text-right">
+                          <div className="flex items-center justify-end space-x-2">
+                            <button className="p-1 hover:bg-slate-100 rounded text-slate-400 hover:text-slate-600">
+                              <Eye className="w-4 h-4" />
+                            </button>
+                            <button className="p-1 hover:bg-slate-100 rounded text-slate-400 hover:text-slate-600">
+                              <MoreVertical className="w-4 h-4" />
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    ))}
+                </tbody>
+              </table>
+            </div>
+
+            {/* Pagination */}
+            <div className="px-4 py-3 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500 bg-slate-50/50">
+              <span>Showing 1 to 5 of 5 pages</span>
+              <div className="flex items-center space-x-2">
+                <button className="p-1 border border-slate-200 rounded hover:bg-white disabled:opacity-50" disabled>
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
+                <button className="p-1 border border-slate-200 rounded hover:bg-white disabled:opacity-50" disabled>
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+      </main>
+    </div>
+  );
+}
